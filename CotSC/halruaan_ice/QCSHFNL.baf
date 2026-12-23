@@ -1,0 +1,31 @@
+// Final Shandalar: the pre-fight dialogue must be local and visible.
+// No one-shot flag before conversation: if an attempted dialogue fails, retry.
+IF
+    Global("QCICE_FINAL_DELO","GLOBAL",0)
+    OR(2)
+        AttackedBy([PC],DEFAULT)
+        Allegiance(Myself,ENEMY)
+THEN
+    RESPONSE #100
+        SetGlobal("QCICE_FINAL_DELO","GLOBAL",1)
+        ChangeEnemyAlly(Myself,ENEMY)
+END
+
+IF
+    Global("QCICE_FINAL_DELO","GLOBAL",0)
+    See(Player1)
+    Range(Player1,15)
+THEN
+    RESPONSE #100
+        FaceObject(Player1)
+        StartDialog("QCSHICE",Player1)
+END
+
+IF
+    Global("QCICE_FINAL_DELO","GLOBAL",0)
+THEN
+    RESPONSE #100
+        NoAction()
+END
+
+// After the introduction or an attack, the unchanged inherited AI runs.

@@ -1,6 +1,6 @@
 IF
-    Global("QCICE_FINAL_DELO","GLOBAL",1)
     Dead("QCSHICE")
+    GlobalLT("QCFlyShipQuest","GLOBAL",10)
     Global("QCICE_FINAL_DELO_TALKED","GLOBAL",0)
 THEN
     RESPONSE #100

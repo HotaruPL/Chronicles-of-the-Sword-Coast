@@ -119,14 +119,15 @@ IF ~~ THEN BEGIN 9
 END
 
 BEGIN QCDELIF
-IF ~True()~ THEN BEGIN 0
+// Manual conversation must obey the same death check as the area script.
+IF ~Dead("QCSHICE") GlobalLT("QCFlyShipQuest","GLOBAL",10)~ THEN BEGIN 0
   SAY @53
-  IF ~~ THEN REPLY @54 GOTO 1
+  IF ~Dead("QCSHICE") GlobalLT("QCFlyShipQuest","GLOBAL",10)~ THEN REPLY @54 GOTO 1
   IF ~~ THEN REPLY @55 EXIT
 END
 IF ~~ THEN BEGIN 1
   SAY @56
-  IF ~~ THEN DO ~SetGlobal("QCFlyShipQuest","GLOBAL",10)
+  IF ~Dead("QCSHICE") GlobalLT("QCFlyShipQuest","GLOBAL",10)~ THEN DO ~SetGlobal("QCFlyShipQuest","GLOBAL",10)
 AddExperienceParty(13000)
 SetGlobal("QC_SHANDALAR_REMOVE","GLOBAL",1)
 ActionOverride("QCSHAND",DestroySelf())
@@ -139,8 +140,14 @@ ActionOverride(Player6,LeaveAreaLUA("BG1000","",[1807.705],0))
 EscapeArea()~ SOLVED_JOURNAL @11 EXIT
 END
 
+// Keep the original victory states at their existing indices.
+IF ~!Dead("QCSHICE") GlobalLT("QCFlyShipQuest","GLOBAL",10)~ THEN BEGIN waiting_for_shandalar
+  SAY @208
+  IF ~~ THEN EXIT
+END
+
 BEGIN QCSHICE
-IF ~True()~ THEN BEGIN 0
+IF ~Global("QCICE_FINAL_DELO","GLOBAL",0) See(Player1) Range(Player1,15)~ THEN BEGIN 0
   SAY @57
   IF ~~ THEN REPLY @58 GOTO 1
   IF ~~ THEN REPLY @59 GOTO 2

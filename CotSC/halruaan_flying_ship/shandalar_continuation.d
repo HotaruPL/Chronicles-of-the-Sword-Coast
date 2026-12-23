@@ -3,7 +3,7 @@
 // State 2: return from Northern Wilderness; send the party to the
 // Friendly Arm Inn after Shandalar explains Ervin's history.
 // State 4: return from Friendly Arm; send the party to Shandalar's daughters.
-// State 7: final return; teleport is intentionally NOT implemented.
+// State 7: final return; teleport to the Ice Island.
 // ============================================================
 
 APPEND ~QCSHAND~
@@ -104,12 +104,20 @@ AddJournalEntry(@4,QUEST)~ EXIT
 
   IF ~~ THEN BEGIN QC_CHANGED
     SAY @199
-    IF ~~ THEN REPLY @200 DO ~SetGlobal("QCFlyShipQuest","GLOBAL",8)~ GOTO QC_CHANGED_END
+    IF ~~ THEN REPLY @200 GOTO QC_CHANGED_END
   END
 
   IF ~~ THEN BEGIN QC_CHANGED_END
     SAY @201
-    IF ~~ THEN EXIT
+    IF ~~ THEN DO ~SetGlobal("QCFlyShipQuest","GLOBAL",8)
+AddJournalEntry(@8,QUEST)
+ActionOverride("QCSHAND",DestroySelf())
+ActionOverride(Player1,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player2,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player3,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player4,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player5,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player6,LeaveAreaLUA("QCICEA","",[398.488],0))~ EXIT
   END
 
   IF ~~ THEN BEGIN QC_AMULET
@@ -169,6 +177,21 @@ ActionOverride(Player6,LeaveAreaLUA("QCICEA","",[398.488],0))~ EXIT
   // Final return  // ----------------------------------------------------------
   IF WEIGHT #-998 ~Global("QCFlyShipQuest","GLOBAL",7)~ THEN BEGIN QC_FINAL_RETURN
     SAY @207
+    IF ~~ THEN DO ~SetGlobal("QCFlyShipQuest","GLOBAL",8)
+AddJournalEntry(@8,QUEST)
+ActionOverride("QCSHAND",DestroySelf())
+ActionOverride(Player1,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player2,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player3,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player4,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player5,LeaveAreaLUA("QCICEA","",[398.488],0))
+ActionOverride(Player6,LeaveAreaLUA("QCICEA","",[398.488],0))~ EXIT
+  END
+
+  // Repair saves where the old changed-loyalties branch advanced the quest
+  // to stage 8 but left the party and Shandalar aboard his ship.
+  IF WEIGHT #-997 ~Global("QCFlyShipQuest","GLOBAL",8) AreaCheck("QCHALI")~ THEN BEGIN QC_CHANGED_RECOVERY
+    SAY @201
     IF ~~ THEN DO ~SetGlobal("QCFlyShipQuest","GLOBAL",8)
 AddJournalEntry(@8,QUEST)
 ActionOverride("QCSHAND",DestroySelf())
